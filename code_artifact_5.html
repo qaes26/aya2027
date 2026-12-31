@@ -1,0 +1,1202 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>كل عام وأنتِ بخير يا آية | معايدة ٢٠٢٧</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Amiri:ital,wght@0,400;0,700;1,400&family=Tajawal:wght@300;400;500;700;800&display=swap" rel="stylesheet" />
+  <script src="https://cdn.tailwindcss.com/3.4.17"></script>
+  <script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.9.3/dist/confetti.browser.min.js"></script>
+  <style>
+    :root {
+      --bg-deep: #060913;
+      --bg-mid: #0c1428;
+      --gold-100: #fbf0d1;
+      --gold-300: #ecd08b;
+      --gold-500: #d4a64a;
+      --gold-700: #9f7529;
+      --cream: #f7efe2;
+      --rose-soft: #e6b8a2;
+      --glass-bg: rgba(12, 20, 40, 0.62);
+      --glass-border: rgba(236, 208, 139, 0.24);
+    }
+
+    * {
+      box-sizing: border-box;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      margin: 0;
+      min-height: 100vh;
+      font-family: 'Tajawal', sans-serif;
+      color: var(--cream);
+      background:
+        radial-gradient(ellipse 90% 55% at 50% -10%, rgba(212, 166, 74, 0.16), transparent 65%),
+        radial-gradient(ellipse 70% 50% at 85% 30%, rgba(164, 93, 93, 0.11), transparent 60%),
+        radial-gradient(ellipse 75% 60% at 15% 75%, rgba(44, 73, 127, 0.22), transparent 65%),
+        linear-gradient(180deg, #050811 0%, #091021 48%, #0c1428 100%);
+      overflow-x: hidden;
+      position: relative;
+    }
+
+    .font-serif-ar {
+      font-family: 'Amiri', serif;
+    }
+
+    #sky-canvas {
+      position: fixed;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      z-index: 0;
+      pointer-events: none;
+    }
+
+    .content-layer {
+      position: relative;
+      z-index: 2;
+    }
+
+    .gold-gradient-text {
+      background: linear-gradient(135deg, #fff5dc 0%, #ecd08b 42%, #c89438 100%);
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+    }
+
+    .glass-card {
+      background: var(--glass-bg);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      border: 1px solid var(--glass-border);
+      box-shadow: 0 22px 60px rgba(0, 0, 0, 0.45), inset 0 1px 0 rgba(255, 245, 220, 0.08);
+    }
+
+    /* Intro Envelope Stage */
+    #intro-stage {
+      position: fixed;
+      inset: 0;
+      z-index: 40;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: 1.5rem;
+      background: radial-gradient(circle at 50% 42%, rgba(22, 33, 62, 0.88), rgba(5, 8, 17, 0.96));
+      transition: opacity 0.9s cubic-bezier(0.22, 1, 0.36, 1), visibility 0.9s ease, transform 0.9s ease;
+    }
+
+    #intro-stage.is-hidden {
+      opacity: 0;
+      visibility: hidden;
+      transform: scale(1.06);
+      pointer-events: none;
+    }
+
+    .envelope-wrap {
+      position: relative;
+      width: min(92vw, 390px);
+      aspect-ratio: 1.52 / 1;
+      perspective: 1200px;
+      cursor: pointer;
+    }
+
+    .envelope-body {
+      position: relative;
+      width: 100%;
+      height: 100%;
+      border-radius: 16px;
+      background: linear-gradient(155deg, #16213c 0%, #0e1629 100%);
+      border: 1px solid rgba(236, 208, 139, 0.42);
+      box-shadow: 0 28px 70px rgba(0, 0, 0, 0.65), 0 0 40px rgba(212, 166, 74, 0.14);
+      overflow: hidden;
+      transition: transform 0.45s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    .envelope-wrap:hover .envelope-body {
+      transform: translateY(-4px);
+    }
+
+    .envelope-flap {
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(180deg, #1c2a4d 0%, #121c35 100%);
+      clip-path: polygon(0 0, 100% 0, 50% 56%);
+      transform-origin: top center;
+      transition: transform 0.75s cubic-bezier(0.34, 1.26, 0.64, 1);
+      border-bottom: 1px solid rgba(236, 208, 139, 0.35);
+      z-index: 3;
+    }
+
+    .envelope-wrap.is-opening .envelope-flap {
+      transform: rotateX(175deg);
+    }
+
+    .envelope-bottom-left {
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(135deg, #192645, #0e1629);
+      clip-path: polygon(0 100%, 0 0, 52% 54%);
+      z-index: 2;
+    }
+
+    .envelope-bottom-right {
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(225deg, #16223e, #0c1324);
+      clip-path: polygon(100% 100%, 100% 0, 48% 54%);
+      z-index: 2;
+    }
+
+    .envelope-bottom-center {
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(0deg, #0d1527 0%, #172340 100%);
+      clip-path: polygon(0 100%, 100% 100%, 50% 48%);
+      z-index: 2;
+      border-top: 1px solid rgba(236, 208, 139, 0.16);
+    }
+
+    .wax-seal {
+      position: absolute;
+      top: 52%;
+      left: 50%;
+      transform: translate(-50%, -50%);
+      z-index: 5;
+      width: 78px;
+      height: 78px;
+      border-radius: 999px;
+      background: radial-gradient(circle at 32% 28%, #f3d793 0%, #d4a64a 45%, #8f641f 100%);
+      box-shadow:
+        0 10px 25px rgba(0, 0, 0, 0.55),
+        inset 0 2px 5px rgba(255, 250, 232, 0.65),
+        inset 0 -3px 8px rgba(74, 48, 10, 0.65);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      color: #2b1d07;
+      border: 2px solid rgba(255, 244, 214, 0.5);
+      transition: transform 0.35s ease, opacity 0.35s ease, box-shadow 0.35s ease;
+      animation: sealPulse 2.8s ease-in-out infinite;
+    }
+
+    @keyframes sealPulse {
+      0%, 100% { box-shadow: 0 10px 25px rgba(0,0,0,0.55), 0 0 0 0 rgba(236, 208, 139, 0.45); }
+      50% { box-shadow: 0 10px 25px rgba(0,0,0,0.55), 0 0 0 14px rgba(236, 208, 139, 0); }
+    }
+
+    .envelope-wrap.is-opening .wax-seal {
+      transform: translate(-50%, -50%) scale(1.25);
+      opacity: 0;
+    }
+
+    .envelope-inner-letter {
+      position: absolute;
+      inset: 14px 20px;
+      background: linear-gradient(180deg, #faf3e6 0%, #eedfc4 100%);
+      border-radius: 10px;
+      z-index: 1;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: #3a2a14;
+      font-family: 'Amiri', serif;
+      font-size: 1.25rem;
+      transform: translateY(10%);
+      opacity: 0;
+      transition: transform 0.75s 0.15s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.35s ease;
+    }
+
+    .envelope-wrap.is-opening .envelope-inner-letter {
+      transform: translateY(-28%);
+      opacity: 1;
+    }
+
+    /* Main Reveals */
+    .reveal {
+      opacity: 0;
+      transform: translateY(20px);
+      transition: opacity 0.8s cubic-bezier(0.22, 1, 0.36, 1), transform 0.8s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    .reveal.is-visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    /* Parchment Letter Card */
+    .letter-paper {
+      background:
+        radial-gradient(circle at 12% 10%, rgba(255, 248, 228, 0.08), transparent 45%),
+        linear-gradient(160deg, rgba(22, 30, 52, 0.85) 0%, rgba(12, 18, 34, 0.92) 100%);
+      border: 1px solid rgba(236, 208, 139, 0.32);
+      position: relative;
+      overflow: hidden;
+    }
+
+    .letter-paper::before {
+      content: "";
+      position: absolute;
+      inset: 10px;
+      border: 1px solid rgba(236, 208, 139, 0.14);
+      border-radius: 16px;
+      pointer-events: none;
+    }
+
+    .corner-ornament {
+      position: absolute;
+      width: 24px;
+      height: 24px;
+      border-color: rgba(236, 208, 139, 0.55);
+      pointer-events: none;
+    }
+
+    /* Constellation Star Nodes */
+    .star-node {
+      position: absolute;
+      transform: translate(-50%, -50%);
+      width: 44px;
+      height: 44px;
+      border-radius: 999px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      transition: transform 0.25s ease;
+      background: transparent;
+      border: none;
+    }
+
+    .star-node:hover {
+      transform: translate(-50%, -50%) scale(1.16);
+    }
+
+    .star-core {
+      width: 16px;
+      height: 16px;
+      border-radius: 999px;
+      background: radial-gradient(circle, #fff9e8 0%, #ecd08b 55%, rgba(212, 166, 74, 0.2) 100%);
+      box-shadow: 0 0 14px rgba(236, 208, 139, 0.7), 0 0 28px rgba(236, 208, 139, 0.35);
+      transition: all 0.35s ease;
+      position: relative;
+    }
+
+    .star-node.is-lit .star-core {
+      width: 20px;
+      height: 20px;
+      background: radial-gradient(circle, #ffffff 0%, #ffe6a3 55%, #d4a64a 100%);
+      box-shadow: 0 0 20px rgba(255, 232, 166, 0.95), 0 0 42px rgba(212, 166, 74, 0.6);
+    }
+
+    .star-node.is-active .star-core::after {
+      content: "";
+      position: absolute;
+      inset: -8px;
+      border-radius: 999px;
+      border: 1.5px solid rgba(255, 240, 196, 0.78);
+      animation: ringExpand 1.4s ease-out infinite;
+    }
+
+    @keyframes ringExpand {
+      0% { transform: scale(0.75); opacity: 1; }
+      100% { transform: scale(1.55); opacity: 0; }
+    }
+
+    .star-label {
+      position: absolute;
+      top: 40px;
+      white-space: nowrap;
+      font-size: 0.72rem;
+      color: rgba(247, 239, 226, 0.85);
+      text-shadow: 0 2px 8px rgba(0, 0, 0, 0.9);
+      pointer-events: none;
+    }
+
+    .star-node.is-lit .star-label {
+      color: var(--gold-100);
+      font-weight: 700;
+    }
+
+    /* Floating Action Dock */
+    .dock-bar {
+      position: fixed;
+      bottom: 14px;
+      left: 50%;
+      transform: translateX(-50%);
+      z-index: 30;
+      display: flex;
+      align-items: center;
+      gap: 0.45rem;
+      padding: 0.45rem 0.6rem;
+      border-radius: 999px;
+      background: rgba(9, 14, 28, 0.82);
+      backdrop-filter: blur(16px);
+      -webkit-backdrop-filter: blur(16px);
+      border: 1px solid rgba(236, 208, 139, 0.28);
+      box-shadow: 0 14px 36px rgba(0, 0, 0, 0.55);
+      max-width: calc(100vw - 24px);
+    }
+
+    .dock-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.4rem;
+      padding: 0.5rem 0.85rem;
+      border-radius: 999px;
+      font-size: 0.82rem;
+      font-weight: 600;
+      color: var(--gold-100);
+      background: rgba(236, 208, 139, 0.08);
+      border: 1px solid rgba(236, 208, 139, 0.18);
+      cursor: pointer;
+      transition: background 0.2s ease, transform 0.15s ease, border-color 0.2s ease;
+      white-space: nowrap;
+    }
+
+    .dock-btn:hover {
+      background: rgba(236, 208, 139, 0.2);
+      border-color: rgba(236, 208, 139, 0.45);
+      transform: translateY(-1px);
+    }
+
+    .dock-btn.is-active {
+      background: linear-gradient(135deg, rgba(236, 208, 139, 0.34), rgba(212, 166, 74, 0.22));
+      border-color: rgba(251, 240, 209, 0.65);
+    }
+
+    /* Toast */
+    #toast {
+      position: fixed;
+      top: 18px;
+      left: 50%;
+      transform: translate(-50%, -24px);
+      z-index: 60;
+      padding: 0.65rem 1.25rem;
+      border-radius: 999px;
+      background: rgba(20, 29, 52, 0.94);
+      border: 1px solid rgba(236, 208, 139, 0.48);
+      color: var(--gold-100);
+      font-size: 0.88rem;
+      font-weight: 500;
+      box-shadow: 0 12px 30px rgba(0, 0, 0, 0.45);
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.3s ease, transform 0.3s ease;
+      white-space: nowrap;
+      max-width: 92vw;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    #toast.is-show {
+      opacity: 1;
+      transform: translate(-50%, 0);
+    }
+  </style>
+</head>
+<body>
+  <canvas id="sky-canvas" aria-hidden="true"></canvas>
+
+  <!-- Toast -->
+  <div id="toast" role="status" aria-live="polite"></div>
+
+  <!-- Stage 1: Sealed Envelope Intro -->
+  <section id="intro-stage" aria-label="ظرف معايدة تفاعلي">
+    <p class="text-xs tracking-widest text-amber-200/75 mb-4">ليلة رأس السنة الجديدة • ٢٠٢٧</p>
+    <h1 class="font-serif-ar text-3xl sm:text-4xl font-bold gold-gradient-text text-center mb-8 px-2">
+      إلى صديقة روحي، آية الطيب
+    </h1>
+
+    <button id="open-envelope-btn" type="button" class="envelope-wrap focus:outline-none" aria-label="اضغطي لفتح رسالة المعايدة">
+      <div class="envelope-body">
+        <div class="envelope-inner-letter">
+          <span>كل عام وأنتِ بخير يا آية</span>
+        </div>
+        <div class="envelope-bottom-left"></div>
+        <div class="envelope-bottom-right"></div>
+        <div class="envelope-bottom-center"></div>
+        <div class="envelope-flap"></div>
+        <div class="wax-seal">
+          <span class="font-serif-ar text-xl font-bold leading-none">آ</span>
+          <span class="text-[10px] font-bold tracking-wider mt-0.5">٢٠٢٧</span>
+        </div>
+      </div>
+    </button>
+
+    <p class="text-sm text-amber-100/80 mt-8 text-center">
+      اضغطي على الختم الذهبي لفتح الرسالة ✨
+    </p>
+  </section>
+
+  <!-- Stage 2: Main Interactive Greeting Experience -->
+  <main id="main-experience" class="content-layer max-w-4xl mx-auto px-4 sm:px-6 pt-12 pb-32 opacity-0 transition-opacity duration-1000">
+    <!-- Hero Header -->
+    <header class="text-center pt-4 pb-10 reveal">
+      <div class="inline-flex items-center gap-2 px-4 py-1.5 rounded-full border border-amber-300/30 bg-amber-300/10 text-amber-200 text-xs sm:text-sm font-medium mb-6">
+        <span class="w-2 h-2 rounded-full bg-amber-300 animate-pulse"></span>
+        <span id="year-badge">نستقبل عام ٢٠٢٧ بكل حب وامتنان</span>
+      </div>
+
+      <h1 class="font-serif-ar text-4xl sm:text-6xl font-bold gold-gradient-text leading-tight mb-4">
+        كل عام وأنتِ بألف خير
+        <span class="block mt-1">يا آية الطيب</span>
+      </h1>
+
+      <p class="text-base sm:text-lg text-amber-50/80 max-w-xl mx-auto leading-relaxed">
+        مع بداية هذا العام الجديد، أردت أن تكون هذه المساحة الهادئة لكِ وحدكِ…
+        تذكير بسيط بقيمتك الكبيرة، وبأن صداقتكِ نعمة حقيقية في كل سنة.
+      </p>
+
+      <!-- Live Countdown / Celebration Strip -->
+      <div id="countdown-strip" class="mt-8 inline-flex items-center gap-3 sm:gap-5 px-5 py-3 rounded-2xl glass-card text-center">
+        <div>
+          <div id="cd-hours" class="text-xl sm:text-2xl font-extrabold text-amber-200 tabular-nums">00</div>
+          <div class="text-[11px] text-amber-100/65">ساعة</div>
+        </div>
+        <span class="text-amber-300/40 text-xl">:</span>
+        <div>
+          <div id="cd-mins" class="text-xl sm:text-2xl font-extrabold text-amber-200 tabular-nums">00</div>
+          <div class="text-[11px] text-amber-100/65">دقيقة</div>
+        </div>
+        <span class="text-amber-300/40 text-xl">:</span>
+        <div>
+          <div id="cd-secs" class="text-xl sm:text-2xl font-extrabold text-amber-200 tabular-nums">00</div>
+          <div class="text-[11px] text-amber-100/65">ثانية</div>
+        </div>
+        <div class="pr-3 mr-1 border-r border-amber-200/20 text-right">
+          <div id="cd-label" class="text-xs sm:text-sm font-bold text-amber-100">عام سعيد ٢٠٢٧</div>
+          <div id="cd-sub" class="text-[11px] text-amber-100/65">بداية أجمل بإذن الله</div>
+        </div>
+      </div>
+    </header>
+
+    <!-- Section 1: Heartfelt Letter -->
+    <section class="mb-14 reveal" aria-labelledby="letter-title">
+      <div class="letter-paper rounded-3xl p-6 sm:p-10 shadow-2xl">
+        <span class="corner-ornament top-4 right-4 border-t-2 border-r-2 rounded-tr-lg"></span>
+        <span class="corner-ornament top-4 left-4 border-t-2 border-l-2 rounded-tl-lg"></span>
+        <span class="corner-ornament bottom-4 right-4 border-b-2 border-r-2 rounded-br-lg"></span>
+        <span class="corner-ornament bottom-4 left-4 border-b-2 border-l-2 rounded-bl-lg"></span>
+
+        <div class="flex flex-wrap items-center justify-between gap-3 mb-6">
+          <div>
+            <p class="text-xs text-amber-300/80 mb-1">رسالة من القلب</p>
+            <h2 id="letter-title" class="font-serif-ar text-2xl sm:text-3xl font-bold text-amber-100">
+              صديقة الروح الغالية… آية
+            </h2>
+          </div>
+          <button id="replay-letter-btn" type="button" class="text-xs px-3.5 py-1.5 rounded-full border border-amber-300/30 bg-amber-300/10 text-amber-100 hover:bg-amber-300/20 transition cursor-pointer">
+            إعادة عرض الرسالة سطراً بسطر
+          </button>
+        </div>
+
+        <div id="letter-content" class="font-serif-ar text-lg sm:text-xl leading-[2.1] text-amber-50/95 space-y-5 relative z-10">
+          <p class="letter-line">
+            يمضي عام ويدخل عام جديد، وكثير من التفاصيل تتغير… لكن تبقى الأشياء الصادقة في حياتنا ثابتة لا يغيرها الوقت. وأنتِ يا آية من أجمل هذه الأشياء وأكثرها قيمة.
+          </p>
+          <p class="letter-line">
+            شكراً لأنكِ دائماً تلك الصديقة التي تُسمع الكلمة الطيبة وقتها، والتي تترك أثراً هادئاً وجميلاً أينما حضرت، والتي تشعر من حولها بأن الدنيا لا تزال بخير وفيها قلوب نقية وصادقة.
+          </p>
+          <p class="letter-line">
+            في عام ٢٠٢٧ أتمنى لكِ راحة بال لا تفارقكِ، وطموحاً يتحقق خطوة بخطوة كما تحلمين، وأياماً خفيفة على قلبكِ مليئة بالضحك الصادق والأخبار السعيدة التي تليق بجمال روحكِ.
+          </p>
+          <p class="letter-line text-amber-200 font-bold pt-2">
+            دمتِ بخير، ودمتِ دائماً صديقة الروح التي يُفتخر بوجودها في الحياة.
+          </p>
+        </div>
+
+        <div class="mt-8 pt-5 border-t border-amber-200/15 flex items-center justify-between text-xs sm:text-sm text-amber-200/75">
+          <span>بكل صدق وتقدير</span>
+          <span class="font-serif-ar text-base text-amber-200">— قيس الجازي</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- Section 2: Interactive Constellation -->
+    <section class="mb-14 reveal" aria-labelledby="constellation-title">
+      <div class="glass-card rounded-3xl p-6 sm:p-8">
+        <div class="flex flex-wrap items-end justify-between gap-3 mb-5">
+          <div>
+            <p class="text-xs text-amber-300/80 mb-1">كوكبة الصداقة</p>
+            <h2 id="constellation-title" class="font-serif-ar text-2xl sm:text-3xl font-bold text-amber-100">
+              أضيئي النجوم لتكتشفي رسائلها
+            </h2>
+          </div>
+          <div class="text-xs sm:text-sm px-3.5 py-1.5 rounded-full bg-amber-300/10 border border-amber-300/25 text-amber-200 font-bold">
+            النجوم المضاءة: <span id="star-count">0</span> / 6
+          </div>
+        </div>
+
+        <!-- Constellation Interactive Sky Box -->
+        <div id="constellation-map" class="relative w-full h-72 sm:h-80 rounded-2xl border border-amber-200/20 bg-gradient-to-b from-[#070d1d] via-[#0b1530] to-[#081024] overflow-hidden mb-5">
+          <svg class="absolute inset-0 w-full h-full pointer-events-none" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true">
+            <polyline id="constellation-lines" points="16,28 34,58 50,24 66,62 82,30 50,78" fill="none" stroke="rgba(236, 208, 139, 0.25)" stroke-width="0.45" stroke-dasharray="1.8 1.5" />
+          </svg>
+          <!-- Star buttons injected by JS -->
+        </div>
+
+        <!-- Selected Star Message Display -->
+        <div id="star-message-box" class="rounded-2xl border border-amber-200/20 bg-white/[0.04] p-5 text-center transition-all duration-300 min-h-[108px] flex flex-col items-center justify-center">
+          <p class="text-xs text-amber-300/80 mb-1.5" id="star-msg-title">اضغطي على أي نجمة في الأعلى</p>
+          <p class="text-sm sm:text-base text-amber-50/90 leading-relaxed max-w-lg" id="star-msg-body">
+            كل نجمة تحمل صفة جميلة من صفاتكِ وسبباً يجعل صداقتكِ استثنائية حقاً.
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <!-- Section 3: Interactive Wish Lanterns -->
+    <section class="mb-12 reveal" aria-labelledby="lanterns-title">
+      <div class="glass-card rounded-3xl p-6 sm:p-8">
+        <div class="text-center mb-6">
+          <p class="text-xs text-amber-300/80 mb-1">فوانيس أمنيات ٢٠٢٧</p>
+          <h2 id="lanterns-title" class="font-serif-ar text-2xl sm:text-3xl font-bold text-amber-100 mb-2">
+            أطلقي أمنية جديدة إلى سماء العام
+          </h2>
+          <p class="text-sm text-amber-100/75 max-w-md mx-auto">
+            اختاري أمنية جاهزة أو اكتبي أمنيتكِ الخاصة، وشاهدي الفانوس الذهبي يرتفع في السماء.
+          </p>
+        </div>
+
+        <div class="flex flex-wrap justify-center gap-2 mb-5">
+          <button type="button" class="quick-wish text-xs sm:text-sm px-3.5 py-2 rounded-full border border-amber-300/25 bg-amber-300/10 text-amber-100 hover:bg-amber-300/20 transition cursor-pointer" data-wish="راحة البال والطمأنينة في كل أيامكِ">راحة البال</button>
+          <button type="button" class="quick-wish text-xs sm:text-sm px-3.5 py-2 rounded-full border border-amber-300/25 bg-amber-300/10 text-amber-100 hover:bg-amber-300/20 transition cursor-pointer" data-wish="نجاح كبير يليق بتعبكِ وطموحكِ">نجاح يليق بكِ</button>
+          <button type="button" class="quick-wish text-xs sm:text-sm px-3.5 py-2 rounded-full border border-amber-300/25 bg-amber-300/10 text-amber-100 hover:bg-amber-300/20 transition cursor-pointer" data-wish="أيام دافئة مليئة بالضحك والفرح">أيام سعيدة</button>
+          <button type="button" class="quick-wish text-xs sm:text-sm px-3.5 py-2 rounded-full border border-amber-300/25 bg-amber-300/10 text-amber-100 hover:bg-amber-300/20 transition cursor-pointer" data-wish="صحة وعافية دائمة لكِ ولمن تحبين">صحة وعافية</button>
+        </div>
+
+        <form id="wish-form" class="flex flex-col sm:flex-row gap-2.5 max-w-xl mx-auto">
+          <input
+            id="wish-input"
+            type="text"
+            maxlength="80"
+            placeholder="اكتبي أمنية لعام ٢٠٢٧…"
+            class="flex-1 px-4 py-3 rounded-2xl bg-[#070d1d]/80 border border-amber-200/25 text-amber-50 placeholder-amber-100/40 text-sm focus:outline-none focus:border-amber-300/70 transition"
+          />
+          <button
+            type="submit"
+            class="px-6 py-3 rounded-2xl font-bold text-sm text-[#1e1505] bg-gradient-to-l from-[#ecd08b] to-[#d4a64a] hover:brightness-110 active:scale-[0.98] transition cursor-pointer whitespace-nowrap shadow-lg shadow-amber-900/30"
+          >
+            إطلاق الفانوس ✨
+          </button>
+        </form>
+
+        <div id="sent-wishes" class="mt-6 flex flex-wrap justify-center gap-2 min-h-[28px]"></div>
+      </div>
+    </section>
+
+    <!-- Footer Credit -->
+    <footer class="text-center pt-4 pb-6 text-xs sm:text-sm text-amber-100/60 reveal">
+      <p class="font-serif-ar text-base text-amber-200/85 mb-1">
+        صُنعت بكل مودة وتقدير إلى آية الطيب
+      </p>
+      <p>إعداد قيس الجازي • عام ٢٠٢٧</p>
+    </footer>
+  </main>
+
+  <!-- Bottom Floating Controls -->
+  <nav id="control-dock" class="dock-bar opacity-0 pointer-events-none transition-opacity duration-700" aria-label="أدوات التفاعل">
+    <button id="fireworks-btn" type="button" class="dock-btn" title="إطلاق ألعاب نارية">
+      <span>🎆</span>
+      <span class="hidden sm:inline">ألعاب نارية</span>
+    </button>
+    <button id="music-btn" type="button" class="dock-btn" title="تشغيل أو إيقاف اللحن الهادئ">
+      <span id="music-icon">🎵</span>
+      <span id="music-label" class="hidden sm:inline">اللحن الهادئ</span>
+    </button>
+    <button id="copy-btn" type="button" class="dock-btn" title="نسخ نص المعايدة">
+      <span>💌</span>
+      <span class="hidden sm:inline">نسخ المعايدة</span>
+    </button>
+    <button id="reopen-btn" type="button" class="dock-btn" title="إعادة فتح الظرف">
+      <span>↺</span>
+    </button>
+  </nav>
+
+  <script>
+    (function () {
+      'use strict';
+
+      /* -----------------------------------------
+         1. Elements
+      ----------------------------------------- */
+      const canvas = document.getElementById('sky-canvas');
+      const ctx = canvas.getContext('2d');
+      const introStage = document.getElementById('intro-stage');
+      const openBtn = document.getElementById('open-envelope-btn');
+      const mainExp = document.getElementById('main-experience');
+      const dock = document.getElementById('control-dock');
+      const toastEl = document.getElementById('toast');
+      const replayLetterBtn = document.getElementById('replay-letter-btn');
+      const letterLines = Array.from(document.querySelectorAll('.letter-line'));
+      const constellationMap = document.getElementById('constellation-map');
+      const starCountEl = document.getElementById('star-count');
+      const starMsgTitle = document.getElementById('star-msg-title');
+      const starMsgBody = document.getElementById('star-msg-body');
+      const wishForm = document.getElementById('wish-form');
+      const wishInput = document.getElementById('wish-input');
+      const sentWishesEl = document.getElementById('sent-wishes');
+      const fireworksBtn = document.getElementById('fireworks-btn');
+      const musicBtn = document.getElementById('music-btn');
+      const musicIcon = document.getElementById('music-icon');
+      const musicLabel = document.getElementById('music-label');
+      const copyBtn = document.getElementById('copy-btn');
+      const reopenBtn = document.getElementById('reopen-btn');
+
+      let toastTimer = null;
+      function showToast(msg) {
+        toastEl.textContent = msg;
+        toastEl.classList.add('is-show');
+        clearTimeout(toastTimer);
+        toastTimer = setTimeout(() => {
+          toastEl.classList.remove('is-show');
+        }, 2800);
+      }
+
+      /* -----------------------------------------
+         2. Web Audio API (Warm Music Box + Chimes)
+      ----------------------------------------- */
+      let audioCtx = null;
+      let musicPlaying = false;
+      let musicInterval = null;
+      let melodyStep = 0;
+
+      // Gentle pentatonic lullaby/music-box notes (Hz)
+      const melody = [
+        523.25, 659.25, 783.99, 659.25,
+        587.33, 659.25, 783.99, 880.00,
+        783.99, 659.25, 587.33, 523.25,
+        659.25, 587.33, 523.25, 392.00
+      ];
+
+      function ensureAudio() {
+        if (!audioCtx) {
+          const AC = window.AudioContext || window.webkitAudioContext;
+          if (!AC) return null;
+          audioCtx = new AC();
+        }
+        if (audioCtx.state === 'suspended') {
+          audioCtx.resume().catch(() => {});
+        }
+        return audioCtx;
+      }
+
+      function playChime(freq, duration = 1.1, gainVal = 0.06) {
+        const ac = ensureAudio();
+        if (!ac) return;
+        const now = ac.currentTime;
+        const osc = ac.createOscillator();
+        const over = ac.createOscillator();
+        const gain = ac.createGain();
+
+        osc.type = 'sine';
+        osc.frequency.setValueAtTime(freq, now);
+        over.type = 'triangle';
+        over.frequency.setValueAtTime(freq * 2, now);
+
+        gain.gain.setValueAtTime(0.0001, now);
+        gain.gain.exponentialRampToValueAtTime(gainVal, now + 0.03);
+        gain.gain.exponentialRampToValueAtTime(0.0001, now + duration);
+
+        const overGain = ac.createGain();
+        overGain.gain.value = 0.18;
+
+        osc.connect(gain);
+        over.connect(overGain);
+        overGain.connect(gain);
+        gain.connect(ac.destination);
+
+        osc.start(now);
+        over.start(now);
+        osc.stop(now + duration + 0.05);
+        over.stop(now + duration + 0.05);
+      }
+
+      function playOpenChord() {
+        [392.0, 523.25, 659.25, 783.99].forEach((f, idx) => {
+          setTimeout(() => playChime(f, 1.5, 0.055), idx * 95);
+        });
+      }
+
+      function startMusicBox() {
+        if (musicPlaying) return;
+        ensureAudio();
+        musicPlaying = true;
+        musicBtn.classList.add('is-active');
+        musicIcon.textContent = '🎶';
+        musicLabel.textContent = 'إيقاف اللحن';
+        clearInterval(musicInterval);
+        musicInterval = setInterval(() => {
+          playChime(melody[melodyStep % melody.length], 1.2, 0.036);
+          melodyStep++;
+        }, 720);
+      }
+
+      function stopMusicBox() {
+        musicPlaying = false;
+        clearInterval(musicInterval);
+        musicInterval = null;
+        musicBtn.classList.remove('is-active');
+        musicIcon.textContent = '🎵';
+        musicLabel.textContent = 'اللحن الهادئ';
+      }
+
+      musicBtn.addEventListener('click', () => {
+        if (musicPlaying) {
+          stopMusicBox();
+          showToast('تم إيقاف اللحن الهادئ');
+        } else {
+          startMusicBox();
+          showToast('يعمل الآن اللحن الهادئ');
+        }
+      });
+
+      /* -----------------------------------------
+         3. Sky Canvas (Stars, Shooting Stars, Wish Lanterns)
+      ----------------------------------------- */
+      let width = 0;
+      let height = 0;
+      let stars = [];
+      let shootingStars = [];
+      let lanterns = [];
+      let rafId = null;
+
+      function resizeCanvas() {
+        const dpr = Math.min(window.devicePixelRatio || 1, 2);
+        width = window.innerWidth;
+        height = window.innerHeight;
+        canvas.width = Math.floor(width * dpr);
+        canvas.height = Math.floor(height * dpr);
+        canvas.style.width = width + 'px';
+        canvas.style.height = height + 'px';
+        ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+
+        const count = Math.min(130, Math.floor((width * height) / 9000));
+        stars = Array.from({ length: count }, () => ({
+          x: Math.random() * width,
+          y: Math.random() * height,
+          r: Math.random() * 1.6 + 0.35,
+          a: Math.random() * 0.7 + 0.25,
+          tw: Math.random() * 0.018 + 0.004,
+          phase: Math.random() * Math.PI * 2,
+          gold: Math.random() < 0.26
+        }));
+      }
+
+      function spawnShootingStar() {
+        shootingStars.push({
+          x: Math.random() * width * 0.8 + width * 0.1,
+          y: Math.random() * height * 0.3,
+          vx: -(Math.random() * 6 + 5),
+          vy: Math.random() * 2.5 + 1.8,
+          life: 1,
+          len: Math.random() * 90 + 70
+        });
+      }
+
+      function launchLantern(text) {
+        const startX = width * (0.22 + Math.random() * 0.56);
+        lanterns.push({
+          x: startX,
+          y: height + 30,
+          vy: -(Math.random() * 0.9 + 0.85),
+          swayPhase: Math.random() * Math.PI * 2,
+          swayAmp: Math.random() * 18 + 10,
+          size: Math.random() * 6 + 16,
+          alpha: 1,
+          text: text || ''
+        });
+      }
+
+      function drawSky() {
+        ctx.clearRect(0, 0, width, height);
+
+        // Twinkling stars
+        const t = performance.now() * 0.001;
+        for (const s of stars) {
+          const alpha = Math.max(0.12, Math.min(1, s.a + Math.sin(t * s.tw * 120 + s.phase) * 0.28));
+          ctx.beginPath();
+          ctx.arc(s.x, s.y, s.r, 0, Math.PI * 2);
+          ctx.fillStyle = s.gold
+            ? `rgba(251, 224, 155, ${alpha})`
+            : `rgba(240, 245, 255, ${alpha})`;
+          ctx.fill();
+        }
+
+        // Occasional shooting stars
+        if (Math.random() < 0.0045 && shootingStars.length < 2) {
+          spawnShootingStar();
+        }
+        for (let i = shootingStars.length - 1; i >= 0; i--) {
+          const st = shootingStars[i];
+          const grad = ctx.createLinearGradient(st.x, st.y, st.x - st.vx * 8, st.y - st.vy * 8);
+          grad.addColorStop(0, `rgba(255, 241, 198, ${st.life})`);
+          grad.addColorStop(1, 'rgba(255, 241, 198, 0)');
+          ctx.strokeStyle = grad;
+          ctx.lineWidth = 1.6;
+          ctx.beginPath();
+          ctx.moveTo(st.x, st.y);
+          ctx.lineTo(st.x - st.vx * 8, st.y - st.vy * 8);
+          ctx.stroke();
+
+          st.x += st.vx;
+          st.y += st.vy;
+          st.life -= 0.018;
+          if (st.life <= 0) shootingStars.splice(i, 1);
+        }
+
+        // Floating wish lanterns
+        for (let i = lanterns.length - 1; i >= 0; i--) {
+          const l = lanterns[i];
+          const drawX = l.x + Math.sin(t * 1.1 + l.swayPhase) * l.swayAmp;
+
+          // Glow halo
+          const halo = ctx.createRadialGradient(drawX, l.y, 2, drawX, l.y, l.size * 2.4);
+          halo.addColorStop(0, `rgba(255, 210, 120, ${0.42 * l.alpha})`);
+          halo.addColorStop(1, 'rgba(255, 180, 70, 0)');
+          ctx.fillStyle = halo;
+          ctx.beginPath();
+          ctx.arc(drawX, l.y, l.size * 2.4, 0, Math.PI * 2);
+          ctx.fill();
+
+          // Lantern body
+          const bodyGrad = ctx.createLinearGradient(drawX, l.y - l.size, drawX, l.y + l.size * 0.6);
+          bodyGrad.addColorStop(0, `rgba(255, 244, 200, ${0.95 * l.alpha})`);
+          bodyGrad.addColorStop(0.55, `rgba(238, 179, 77, ${0.92 * l.alpha})`);
+          bodyGrad.addColorStop(1, `rgba(190, 114, 34, ${0.9 * l.alpha})`);
+          ctx.fillStyle = bodyGrad;
+          ctx.beginPath();
+          ctx.roundRect(drawX - l.size * 0.58, l.y - l.size * 0.72, l.size * 1.16, l.size * 1.38, 7);
+          ctx.fill();
+
+          // Bottom rim
+          ctx.fillStyle = `rgba(255, 232, 166, ${0.85 * l.alpha})`;
+          ctx.fillRect(drawX - l.size * 0.25, l.y + l.size * 0.62, l.size * 0.5, 2);
+
+          l.y += l.vy;
+          if (l.y < height * 0.22) l.alpha -= 0.008;
+          if (l.alpha <= 0 || l.y < -80) lanterns.splice(i, 1);
+        }
+
+        rafId = requestAnimationFrame(drawSky);
+      }
+
+      window.addEventListener('resize', resizeCanvas);
+      resizeCanvas();
+      if (rafId) cancelAnimationFrame(rafId);
+      rafId = requestAnimationFrame(drawSky);
+
+      /* -----------------------------------------
+         4. Confetti Fireworks Helper
+      ----------------------------------------- */
+      function fireGoldenBurst(intensity = 1) {
+        if (typeof confetti !== 'function') return;
+        const colors = ['#fff5dc', '#ecd08b', '#d4a64a', '#e6b8a2', '#f7efe2'];
+        confetti({
+          particleCount: Math.floor(65 * intensity),
+          spread: 75,
+          origin: { y: 0.62 },
+          colors
+        });
+        setTimeout(() => {
+          confetti({
+            particleCount: Math.floor(40 * intensity),
+            angle: 60,
+            spread: 55,
+            origin: { x: 0.1, y: 0.65 },
+            colors
+          });
+          confetti({
+            particleCount: Math.floor(40 * intensity),
+            angle: 120,
+            spread: 55,
+            origin: { x: 0.9, y: 0.65 },
+            colors
+          });
+        }, 220);
+      }
+
+      fireworksBtn.addEventListener('click', () => {
+        playOpenChord();
+        fireGoldenBurst(1.1);
+        spawnShootingStar();
+        showToast('كل عام وأنتِ بخير يا آية 🎆');
+      });
+
+      /* -----------------------------------------
+         5. Intro Envelope Interaction
+      ----------------------------------------- */
+      function revealSections() {
+        const items = document.querySelectorAll('.reveal');
+        items.forEach((el, idx) => {
+          setTimeout(() => el.classList.add('is-visible'), idx * 140);
+        });
+      }
+
+      openBtn.addEventListener('click', () => {
+        if (openBtn.classList.contains('is-opening')) return;
+        openBtn.classList.add('is-opening');
+        playOpenChord();
+
+        setTimeout(() => {
+          introStage.classList.add('is-hidden');
+          mainExp.style.opacity = '1';
+          dock.style.opacity = '1';
+          dock.style.pointerEvents = 'auto';
+          revealSections();
+          fireGoldenBurst(1);
+          launchLantern('عام سعيد يا آية');
+        }, 680);
+      });
+
+      reopenBtn.addEventListener('click', () => {
+        openBtn.classList.remove('is-opening');
+        introStage.classList.remove('is-hidden');
+        mainExp.style.opacity = '0';
+        dock.style.opacity = '0';
+        dock.style.pointerEvents = 'none';
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+      });
+
+      /* -----------------------------------------
+         6. Live Countdown to 2027 (or Celebration)
+      ----------------------------------------- */
+      const cdHours = document.getElementById('cd-hours');
+      const cdMins = document.getElementById('cd-mins');
+      const cdSecs = document.getElementById('cd-secs');
+      const cdLabel = document.getElementById('cd-label');
+      const cdSub = document.getElementById('cd-sub');
+      const yearBadge = document.getElementById('year-badge');
+
+      const target2027 = new Date('2027-01-01T00:00:00+03:00').getTime();
+
+      function updateCountdown() {
+        const now = Date.now();
+        const diff = target2027 - now;
+
+        if (diff <= 0) {
+          cdHours.textContent = '20';
+          cdMins.textContent = '27';
+          cdSecs.textContent = '✨';
+          cdLabel.textContent = 'أهلاً بعام ٢٠٢٧';
+          cdSub.textContent = 'كل عام وأنتِ بألف خير';
+          yearBadge.textContent = 'عام جديد سعيد ٢٠٢٧ يا آية';
+          return;
+        }
+
+        const totalSec = Math.floor(diff / 1000);
+        const h = Math.floor(totalSec / 3600);
+        const m = Math.floor((totalSec % 3600) / 60);
+        const s = totalSec % 60;
+
+        cdHours.textContent = String(h).padStart(2, '0');
+        cdMins.textContent = String(m).padStart(2, '0');
+        cdSecs.textContent = String(s).padStart(2, '0');
+        cdLabel.textContent = 'ننتظر ٢٠٢٧';
+        cdSub.textContent = 'لحظات وتبدأ سنة جديدة';
+      }
+
+      updateCountdown();
+      setInterval(updateCountdown, 1000);
+
+      /* -----------------------------------------
+         7. Replay Letter Gently
+      ----------------------------------------- */
+      let replayTimers = [];
+      replayLetterBtn.addEventListener('click', () => {
+        replayTimers.forEach(clearTimeout);
+        replayTimers = [];
+        letterLines.forEach((p) => {
+          p.style.transition = 'opacity 0.2s ease, transform 0.2s ease';
+          p.style.opacity = '0';
+          p.style.transform = 'translateY(10px)';
+        });
+        letterLines.forEach((p, idx) => {
+          const timer = setTimeout(() => {
+            p.style.transition = 'opacity 0.85s ease, transform 0.85s ease';
+            p.style.opacity = '1';
+            p.style.transform = 'translateY(0)';
+            playChime(melody[idx % melody.length], 0.65, 0.025);
+          }, 260 + idx * 850);
+          replayTimers.push(timer);
+        });
+      });
+
+      /* -----------------------------------------
+         8. Interactive Constellation Stars
+      ----------------------------------------- */
+      const constellationStars = [
+        {
+          id: 'loyalty',
+          x: 16, y: 28,
+          label: 'الوفاء',
+          title: 'نجمة الوفاء والصدق',
+          body: 'لأنكِ صريحة ونقية، والصداقة معكِ لا تحتاج تكلّفاً ولا أقنعة… مجرد صدق يطمئن له القلب.'
+        },
+        {
+          id: 'smile',
+          x: 34, y: 58,
+          label: 'الضحكة',
+          title: 'نجمة الفرح والضحك',
+          body: 'لأن وجودكِ وحديثكِ كفيل بأن يهوّن ثقل الأيام ويبدّل التعب بابتسامة حقيقية.'
+        },
+        {
+          id: 'support',
+          x: 50, y: 24,
+          label: 'السند',
+          title: 'نجمة الوقفة وقت الشدة',
+          body: 'لأنكِ من الأشخاص القلائل الذين يثبتون معدنهم الحقيقي في الأوقات الصعبة، لا فقط وقت الفرح.'
+        },
+        {
+          id: 'kindness',
+          x: 66, y: 62,
+          label: 'الطيبة',
+          title: 'نجمة القلب الطيب',
+          body: 'لأنكِ تحملين قلباً يتمنى الخير للجميع، وهذه من أجمل الصفات وأندرها في هذا الزمن.'
+        },
+        {
+          id: 'ambition',
+          x: 82, y: 30,
+          label: 'الطموح',
+          title: 'نجمة الطموح والإصرار',
+          body: 'أتمنى أن تشهد ٢٠٢٧ وصولكِ لكل هدف تعبتِ لأجله، وأن تفرحي بنجاحات تليق بشخصيتكِ القوية.'
+        },
+        {
+          id: 'memories',
+          x: 50, y: 78,
+          label: 'الذكريات',
+          title: 'نجمة الذكريات الجميلة',
+          body: 'شكراً على كل ذكرى جميلة وموقف لا يُنسى… والقادم مع ٢٠٢٧ سيكون أجمل بإذن الله.'
+        }
+      ];
+
+      const litIds = new Set();
+      let allLitCelebrated = false;
+
+      constellationStars.forEach((star, idx) => {
+        const btn = document.createElement('button');
+        btn.type = 'button';
+        btn.className = 'star-node';
+        btn.style.left = star.x + '%';
+        btn.style.top = star.y + '%';
+        btn.setAttribute('aria-label', star.title);
+        btn.innerHTML = `<span class="star-core"></span><span class="star-label">${star.label}</span>`;
+
+        btn.addEventListener('click', () => {
+          document.querySelectorAll('.star-node').forEach((n) => n.classList.remove('is-active'));
+          btn.classList.add('is-active', 'is-lit');
+          litIds.add(star.id);
+          starCountEl.textContent = String(litIds.size);
+
+          starMsgTitle.textContent = star.title;
+          starMsgBody.textContent = star.body;
+          playChime(melody[(idx * 2) % melody.length], 0.9, 0.045);
+
+          if (litIds.size === constellationStars.length && !allLitCelebrated) {
+            allLitCelebrated = true;
+            document.getElementById('constellation-lines').setAttribute('stroke', 'rgba(251, 224, 155, 0.78)');
+            fireGoldenBurst(1.15);
+            showToast('أضأتِ جميع نجوم الكوكبة! كل عام وأنتِ منيرة ✨');
+          }
+        });
+
+        constellationMap.appendChild(btn);
+      });
+
+      /* -----------------------------------------
+         9. Interactive Wish Lanterns
+      ----------------------------------------- */
+      const savedWishes = [];
+      try {
+        const raw = localStorage.getItem('aya_2027_wishes');
+        if (raw) {
+          const parsed = JSON.parse(raw);
+          if (Array.isArray(parsed)) savedWishes.push(...parsed.slice(0, 8));
+        }
+      } catch (e) { /* ignore storage restrictions */ }
+
+      function renderWishes() {
+        sentWishesEl.innerHTML = '';
+        savedWishes.forEach((w) => {
+          const chip = document.createElement('span');
+          chip.className = 'inline-flex items-center gap-1.5 text-xs px-3 py-1 rounded-full bg-amber-300/12 border border-amber-300/28 text-amber-100';
+          chip.textContent = '🏮 ' + w;
+          sentWishesEl.appendChild(chip);
+        });
+      }
+      renderWishes();
+
+      function sendWish(text) {
+        const clean = (text || '').trim();
+        if (!clean) {
+          showToast('اكتبي أمنية أو اختاري واحدة أولاً');
+          return;
+        }
+        launchLantern(clean);
+        playChime(659.25, 1.0, 0.04);
+        savedWishes.unshift(clean);
+        if (savedWishes.length > 8) savedWishes.pop();
+        try {
+          localStorage.setItem('aya_2027_wishes', JSON.stringify(savedWishes));
+        } catch (e) { /* ignore */ }
+        renderWishes();
+        wishInput.value = '';
+        showToast('تم إطلاق فانوس أمنيتكِ إلى السماء 🏮');
+      }
+
+      wishForm.addEventListener('submit', (e) => {
+        e.preventDefault();
+        sendWish(wishInput.value);
+      });
+
+      document.querySelectorAll('.quick-wish').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          sendWish(btn.getAttribute('data-wish'));
+        });
+      });
+
+      /* -----------------------------------------
+         10. Copy Greeting Text
+      ----------------------------------------- */
+      const shareText =
+        'كل عام وأنتِ بألف خير يا صديقة روحي آية الطيب ✨\n' +
+        'أتمنى لكِ عام ٢٠٢٧ مليئاً براحة البال والنجاحات والأيام السعيدة التي تليق بجمال روحكِ.\n' +
+        '— قيس الجازي';
+
+      copyBtn.addEventListener('click', () => {
+        const fallbackCopy = () => {
+          const ta = document.createElement('textarea');
+          ta.value = shareText;
+          ta.style.position = 'fixed';
+          ta.style.opacity = '0';
+          document.body.appendChild(ta);
+          ta.select();
+          try {
+            document.execCommand('copy');
+            showToast('تم نسخ نص المعايدة 💌');
+          } catch (err) {
+            showToast('تعذر النسخ تلقائياً');
+          }
+          document.body.removeChild(ta);
+        };
+
+        if (navigator.clipboard && navigator.clipboard.writeText) {
+          navigator.clipboard.writeText(shareText)
+            .then(() => showToast('تم نسخ نص المعايدة 💌'))
+            .catch(fallbackCopy);
+        } else {
+          fallbackCopy();
+        }
+      });
+    })();
+  </script>
+</body>
+</html>
